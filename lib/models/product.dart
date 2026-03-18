@@ -1,7 +1,8 @@
 class Product {
   final String id;
   final String title;
-  final String price; //bug 14 
+  //Price must be number not string to use it in calculations
+  final double price; //bug 14
   final String imageUrl;
   final String description;
 

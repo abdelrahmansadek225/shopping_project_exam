@@ -3,20 +3,21 @@ import '../models/product.dart';
 
 class ShopProvider with ChangeNotifier {
   // bug 11
-  static const double vatRate = 14;
+  //vatRate must be decimal number (0.14) not integer (14) to correct calculation.
+  static const double vatRate = 0.14;
 
   List<Product> products = [
     const Product(
       id: 'p1',
       title: 'كاميرا احترافية',
-      price: '23000',
+      price: 23000,
       imageUrl: 'https://picsum.photos/seed/p1/400/300',
       description: 'كاميرا بدقة عالية مناسبة للتصوير.',
     ),
     const Product(
       id: 'p2',
       title: 'لابتوب 14 بوصة',
-      price: '44500',
+      price: 44500,
       imageUrl: 'https://picsum.photos/seed/p2/400/300',
       description: 'لابتوب أداء قوي.',
     ),
@@ -34,7 +35,8 @@ class ShopProvider with ChangeNotifier {
       cart.add(product);
     }
     // bug 12
-
+    // I added notifyListeners so when i click on add to cart product must be added and its value appear in home screen
+    notifyListeners();
     recalculateTotal();
   }
 
@@ -47,15 +49,16 @@ class ShopProvider with ChangeNotifier {
   }
 
   double calculateFinalPrice(Product product) {
-    double price = double.parse(product.price);
-  // bug 13 check calculation order
-    price += price * 0.14; 
+    double price = product.price;
+    // bug 13 check calculation order
 
+    // I correct order so that the discount is applied before vat in all price calculations/
     if (price > 10000) {
       price -= price * 0.10;
     }
+    price += (price * 0.14);
 
-    return price; 
+    return price;
   }
 
   void recalculateTotal() {
