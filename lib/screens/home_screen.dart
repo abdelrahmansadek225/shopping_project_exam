@@ -19,8 +19,7 @@ class HomeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(12),
             child: Center(
-              // BUG 8
-              child: Text(provider.total.toString()),
+              child: Text(provider.total.toStringAsFixed(2)), //can number is desimal
             ),
           )
         ],
@@ -43,8 +42,9 @@ class HomeScreen extends StatelessWidget {
             title: p.title,
             price: "${p.price} LE",
             imageUrl: p.imageUrl,
-            // BUG 9
-            onTap: () {},
+            onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => ProductDetailsScreen(product:p )));
+            },//go to ProductDetailsScreen with data
           );
         },
       ),

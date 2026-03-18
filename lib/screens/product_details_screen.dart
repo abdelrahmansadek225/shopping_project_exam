@@ -14,9 +14,9 @@ class ProductDetailsScreen extends StatelessWidget {
 
     final provider = context.read<ShopProvider>();
 
-    double price = double.parse(product.price);
+    double price = (product.price);
 
-    // bug 10
+    // Subtle Bug: displaying VAT value instead of final price
     double finalPrice = price * 0.14;
 
     return Scaffold(
