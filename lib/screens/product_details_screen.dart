@@ -4,37 +4,32 @@ import '../models/product.dart';
 import '../providers/shop_provider.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
-
   final Product product;
 
   const ProductDetailsScreen({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {
-
     final provider = context.read<ShopProvider>();
 
-    double price = double.parse(product.price);
+    double price = (product.price);
 
     // bug 10
-    double finalPrice = price * 0.14;
+    //add price with calculation of vatRate of price
+    double finalPrice = price + (price * 0.14);
 
     return Scaffold(
       appBar: AppBar(title: Text(product.title)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-
           Image.network(product.imageUrl),
 
           const SizedBox(height: 12),
 
           Text(
             product.title,
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
 
           const SizedBox(height: 6),
@@ -45,10 +40,7 @@ class ProductDetailsScreen extends StatelessWidget {
 
           Text(
             "Final Price: $finalPrice LE",
-            style: const TextStyle(
-              color: Colors.green,
-              fontSize: 16,
-            ),
+            style: const TextStyle(color: Colors.green, fontSize: 16),
           ),
 
           const SizedBox(height: 20),

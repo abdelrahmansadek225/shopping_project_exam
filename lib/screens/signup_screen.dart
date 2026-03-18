@@ -67,7 +67,10 @@ class _SignupScreenState extends State<SignupScreen> {
                   if (value == null || value.isEmpty) {
                     return "Email is required";
                   }
-
+                  //I added extra validtion with specific constrains
+                  if (!value.contains("@gmail") || !value.contains(".com")) {
+                    return 'Email not valid';
+                  }
                   return null;
                 },
               ),
@@ -95,6 +98,11 @@ class _SignupScreenState extends State<SignupScreen> {
                   if (value == null || value.isEmpty) {
                     return "Password is required";
                   }
+                  //I added extra validtion with specific constrains
+                  if (value.length < 8) {
+                    return 'Password must be at least 8 characters';
+                  }
+
                   return null;
                 },
               ),
