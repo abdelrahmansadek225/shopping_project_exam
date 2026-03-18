@@ -1,7 +1,8 @@
 class Product {
   final String id;
   final String title;
-  final String price; //bug 14 
+  final double price; //bug 14 
+  // solve "Refactor the product to use double in the price the decimal number"
   final String imageUrl;
   final String description;
 

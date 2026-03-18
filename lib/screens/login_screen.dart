@@ -18,23 +18,25 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void dispose() {
     // bug 1
+    pass.dispose(); // solve "clear the history in retrive the loginpage"
     email.dispose();
     super.dispose();
   }
 
   void _login() {
-
-    // BUG 2 – 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
+    // BUG 2 –
 
     if (_formkey.currentState!.validate()) {
-
-      //  BUG 3 
-      Navigator.push(
+      //  BUG 3
+      Navigator.pushReplacement(
+        // solve "push not return the loginpage"
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
+      // solve "check validation sucess first and show message on the navigate"
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
     }
   }
 
@@ -55,7 +57,6 @@ class _LoginScreenState extends State<LoginScreen> {
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
               children: [
-
                 const SizedBox(height: 30),
 
                 // Email
@@ -63,10 +64,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: email,
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
-                    // BUG 4 
+                    // BUG 4
                     if (value == null || value.isEmpty) {
                       return 'invalid email';
                     }
+                    if (!value.contains('@gmail.com')) {
+                      return 'email not valid';
+                    }
+                    //solve "improve the field email and the check"
                     return null;
                   },
                   decoration: const InputDecoration(
@@ -82,10 +87,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: pass,
                   obscureText: obscure,
                   validator: (value) {
-                    // BUG 5 
+                    // BUG 5
                     if (value == null || value.isEmpty) {
-                      return 'invalid email';
-                    }
+                      return 'invalid password';
+                    } // solve "Edit the correct message the case"
+                    if (value.length < 6) {
+                      return 'passowrd must be 6 charachter';
+                    } // solve ""improve the field passowrd and the check""
                     return null;
                   },
                   decoration: InputDecoration(

@@ -13,12 +13,11 @@ class ProductDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
 
     final provider = context.read<ShopProvider>();
+    double price =(product.price);
 
-    double price = double.parse(product.price);
-
-    // bug 10
-    double finalPrice = price * 0.14;
-
+    // bug 10 
+    double finalPrice = price * price * price * 0.14; //solve "displaying VAT value instead of final price"
+    
     return Scaffold(
       appBar: AppBar(title: Text(product.title)),
       body: ListView(
