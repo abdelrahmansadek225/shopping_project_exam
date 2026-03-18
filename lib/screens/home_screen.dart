@@ -19,8 +19,8 @@ class HomeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(12),
             child: Center(
-              // BUG 8
-              child: Text(provider.total.toString()),
+              // bug 8 make the format of the price to show as two decimal instead of many decimals
+              child: Text(provider.total.toStringAsFixed(2)),
             ),
           )
         ],
@@ -43,8 +43,12 @@ class HomeScreen extends StatelessWidget {
             title: p.title,
             price: "${p.price} LE",
             imageUrl: p.imageUrl,
-            // BUG 9
-            onTap: () {},
+            // bug 9 add onTap function to navigate to the product details screen when tapping on a product card and pass the product
+            onTap: () {
+
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => ProductDetailsScreen(product: p)));
+
+            },
           );
         },
       ),

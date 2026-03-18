@@ -14,10 +14,10 @@ class ProductDetailsScreen extends StatelessWidget {
 
     final provider = context.read<ShopProvider>();
 
-    double price = double.parse(product.price);
+    double price = (product.price);
 
-    // bug 10
-    double finalPrice = price * 0.14;
+    // bug 10 add VAT to the price of the product in the product details screen and show the final price after adding VAT
+    double finalPrice = price + price * 0.14;
 
     return Scaffold(
       appBar: AppBar(title: Text(product.title)),
